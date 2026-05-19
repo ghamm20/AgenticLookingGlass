@@ -1,0 +1,157 @@
+# AgenticLookingGlass source-control policy
+# Track the platform: contracts, docs, configs, scripts, adapters, and orchestration code.
+# Exclude the machine: models, logs, caches, databases, backups, secrets, and generated runtime state.
+
+# Heavy model stores
+/models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Runtime state and generated data
+/data/
+/logs/
+/backups/
+/workspaces/
+/workspace/runtime/
+/workspace/generated/
+/memory/cognition/
+/memory/vectorstores/
+/memory/sessions/
+/memory/lineage/
+/evolve/experiments/
+/evolve/snapshots/
+/evolve/databases/
+/evolve/evaluations/
+
+# Root-level generated stores if they appear during future cleanup
+/redis/
+/neo4j/
+/vectorstores/
+/cognition/
+/sessions/
+/experiments/
+/snapshots/
+/cache/
+/tmp/
+/temp/
+
+# Local upstream engine working copies.
+# These stay local until they are converted into clean engine adapters,
+# submodules, or curated source imports.
+/agenticSeek-main/
+/ASI-Evolve-main/
+/LocalAI-master/
+/MiroFish-Offline-main/
+/OpenClaude-Portable-main/
+
+# Preserve future source layout directories when they contain trackable files
+!/core/
+!/engines/
+!/memory/
+!/runtime/
+!/docs/
+!/scripts/
+!/workspace/
+!/configs/
+
+# Runtime folder: keep scripts, ignore generated service state
+/runtime/*
+!/runtime/
+!/runtime/*.ps1
+!/runtime/*.md
+!/runtime/check_runtime.ps1
+
+# Environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!configs/**/*.example
+!configs/**/*.template
+
+# Databases and generated stores
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.parquet
+*.jsonl
+*.log
+
+# Docker volumes and generated container state
+docker-volumes/
+volumes/
+**/docker-volumes/
+**/redis-data/
+**/redis_data/
+**/valkey-data/
+**/valkey_data/
+**/neo4j-data/
+**/neo4j_data/
+**/ollama-data/
+**/ollama_data/
+*.volume
+*.vol
+
+# Python artifacts
+**/__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node artifacts
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+dist/
+build/
+
+# General caches and temporary files
+cache/
+**/cache/
+tmp/
+**/tmp/
+temp/
+**/temp/
+.cache/
+**/.cache/
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# Explicit platform files that should remain trackable
+!README.md
+!ARCHITECTURE_CONTRACT.md
+!FOUNDATION_STATUS.md
+!LICENSE_NOTE.md
+!configs/
+!configs/**
+!configs/runtime_manifest.md
+!configs/docker_dependency_note.md
+!docs/
+!docs/**
+!scripts/
+!scripts/**
+
+# Final secret guard: config folders are trackable, but .env-style files are not.
+.env
+.env.*
+**/.env
+**/.env.*
